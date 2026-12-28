@@ -26,7 +26,7 @@ struct SetupView: View {
             }
 
             Text(model.setupProblem ?? Copy.tokenNote)
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(model.setupProblem == nil ? Color.secondary : Color.red)
                 .fixedSize(horizontal: false, vertical: true)
 

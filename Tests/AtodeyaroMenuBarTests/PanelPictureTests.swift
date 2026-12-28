@@ -94,7 +94,20 @@ final class PanelPictureTests: XCTestCase {
             RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
 
             XCTAssertEqual(host.bounds.width, 320, "\(name) does not fit the panel")
-            let picture = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            // Twice as many pixels as points, like a Retina screen.
+            let picture = try XCTUnwrap(NSBitmapImageRep(
+                bitmapDataPlanes: nil,
+                pixelsWide: Int(host.bounds.width) * 2,
+                pixelsHigh: Int(host.bounds.height) * 2,
+                bitsPerSample: 8,
+                samplesPerPixel: 4,
+                hasAlpha: true,
+                isPlanar: false,
+                colorSpaceName: .deviceRGB,
+                bytesPerRow: 0,
+                bitsPerPixel: 0
+            ))
+            picture.size = host.bounds.size
             host.cacheDisplay(in: host.bounds, to: picture)
             let png = try XCTUnwrap(picture.representation(using: .png, properties: [:]))
             try png.write(to: folder.appending(path: "\(name)-\(suffix).png"))

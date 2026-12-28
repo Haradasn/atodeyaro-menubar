@@ -41,7 +41,7 @@ struct TodayView: View {
 
             if let status = model.statusLine {
                 Label(status, systemImage: "wifi.exclamationmark")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 14)
@@ -73,7 +73,7 @@ struct TodayView: View {
         if model.isEmpty {
             VStack(spacing: 2) {
                 Text(Copy.empty)
-                Text(Copy.emptyHint).font(.caption).foregroundStyle(.secondary)
+                Text(Copy.emptyHint).font(.subheadline).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
@@ -119,7 +119,7 @@ struct MemoRow: View {
                         .multilineTextAlignment(.leading)
                     if let detail {
                         Text(detail)
-                            .font(.caption)
+                            .font(.subheadline)
                             .foregroundStyle(memo.deadline == nil ? Color.secondary : Color.deadline)
                     }
                 }
@@ -171,7 +171,7 @@ struct ComposerView: View {
             }
             if let problem {
                 Text(problem)
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
             }

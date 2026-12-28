@@ -2,6 +2,13 @@
 
 [あとでやろメモ](https://github.com/Haradasn/atodeyaro-memo) の「今日の3つ」をMacのメニューバーで見て、その場でメモを書き足せるアプリです。SwiftUI製で、外部のライブラリは使っていません。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/today-dark.png">
+  <img src="docs/today-light.png" alt="今日の3つが並び、下にメモを書く欄がある小さな画面" width="320">
+</picture>
+
+（メモの内容は架空のものです）
+
 > 作りはじめの版です。ビルドは GitHub の Mac で確かめていますが、画面を実際に使っての確認はこれからです。
 
 - **見る**: メニューバーの ✓ を押すと、優先順の上から3つが出ます。メモを押すとブラウザで開きます。
