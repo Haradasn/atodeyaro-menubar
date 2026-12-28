@@ -15,6 +15,7 @@ var targets: [Target] = [
 #if os(macOS)
 products.append(.executable(name: "AtodeyaroMenuBar", targets: ["AtodeyaroMenuBar"]))
 targets.append(.executableTarget(name: "AtodeyaroMenuBar", dependencies: ["AtodeyaroCore"]))
+targets.append(.testTarget(name: "AtodeyaroMenuBarTests", dependencies: ["AtodeyaroMenuBar", "AtodeyaroCore"]))
 #endif
 
 let package = Package(
